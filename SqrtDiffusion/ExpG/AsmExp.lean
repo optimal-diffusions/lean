@@ -1,0 +1,29 @@
+import SqrtDiffusion.ExpG.Posterior.RetainedTrajectory.CCControl
+import SqrtDiffusion.ExpG.Posterior.DirectComputedCacheControl
+import SqrtDiffusion.ExpG.Posterior.DirectComputedHull.Guards
+import SqrtDiffusion.ExpG.Posterior.DirectComputedCacheHolomorphic
+import SqrtDiffusion.ExpG.Posterior.DirectComputedHull.Bounds
+import SqrtDiffusion.ExpG.Posterior.DirectComputedHull.Covariance
+import SqrtDiffusion.ExpG.Posterior.DirectComputedHull.RealMoment
+import SqrtDiffusion.ExpG.Posterior.DirectComputedHull.Startup
+import SqrtDiffusion.ExpG.Posterior.DirectComputedHull.Package
+import SqrtDiffusion.ExpG.Predictor.DirectResidual.DirResAnalytic
+import SqrtDiffusion.ExpG.Algorithm.Execution.CoarseStartupResidual
+import SqrtDiffusion.ExpG.Predictor.DirectResidual.DirResStartup
+import SqrtDiffusion.ExpG.Predictor.DirectResidual.DirResCoarse
+import SqrtDiffusion.ExpG.Predictor.DirectResidual.DirResNodal
+import SqrtDiffusion.ExpG.Predictor.DirectResidual.DirResProgram
+import SqrtDiffusion.ExpG.Algorithm.DirectApprox.DirApproxPropRounds
+import SqrtDiffusion.ExpG.Algorithm.DirectApprox.DirApproxV3KLCertTransfer
+import SqrtDiffusion.ExpG.Algorithm.DirectApprox.DirApproxV3KLPropRounds
+import SqrtDiffusion.ExpG.Algorithm.DirectApprox.DirApproxWireRounds
+import SqrtDiffusion.ExpG.Algorithm.DirectApprox.DirApproxV3KLPropNode
+import SqrtDiffusion.Algorithm.DirectApprox.DirApproxV3KLAsmExpCert
+import SqrtDiffusion.Algorithm.DirectApprox.DirApproxV3KLAsmExpRounds
+import SqrtDiffusion.Algorithm.DirectApprox.DirApproxV3KLAsmExpOut
+import SqrtDiffusion.Algorithm.DirectApprox.DirApproxV3KLAsmExpMain
+import SqrtDiffusion.Algorithm.DirectApprox.DirApproxV3KLAsmExpComp
+import SqrtDiffusion.ExpG.Parameters.DirectCoarseResidualBudget
+import SqrtDiffusion.Algorithm.DirectApprox.DirApproxV3KLAsmExp
+
+/-! Umbrella of the exponent-`ϑ` re-run of the v3 KL assembly (`docs/implementation/T5-v3-assembly-exp.md`). -/

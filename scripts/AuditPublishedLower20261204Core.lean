@@ -1,0 +1,20 @@
+import DiffusionLower.Published20261204.Core
+import DiffusionLower.Published20261204.CompanionMatch
+
+#print axioms DiffusionLower.Published20261204.published_theorem_1_1
+#print axioms DiffusionLower.Published20261204.published_theorem_1_1_absolute_lip
+#print axioms DiffusionLower.Published20261204.published_lemma_2_9
+#print axioms DiffusionLower.Published20261204.published_theorem_3_1
+#print axioms DiffusionLower.Published20261204.published_theorem_4_1
+#print axioms DiffusionLower.Published20261204.published_theorem_4_1_both_scores
+#print axioms DiffusionLower.Published20261204.published_theorem_5_1
+#print axioms DiffusionLower.Published20261204.published_theorem_5_1_entire_score
+#print axioms DiffusionLower.Published20261204.published_theorem_5_4
+#print axioms DiffusionLower.Published20261204.published_theorem_5_4_budget
+#print axioms DiffusionLower.Published20261204.published_theorem_6_1
+#print axioms DiffusionLower.Published20261204.published_theorem_6_1_both_scores
+#print axioms DiffusionLower.Published20261204.published_theorem_6_1_both_scores_polynomial
+#print axioms DiffusionLower.Published20261204.published_theorem_6_1_constant
+#print axioms DiffusionLower.Published20261204.published_corollary_6_2
+#print axioms DiffusionLower.Published20261204.published_corollary_6_2_companion_sampler
+#print axioms DiffusionLower.Published20261204.published_section_6_3

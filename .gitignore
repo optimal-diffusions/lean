@@ -1,0 +1,3 @@
+# Local Lake packages, builds, and editor state
+/.lake/
+/.direnv/

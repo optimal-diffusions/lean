@@ -1,0 +1,161 @@
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartCoefficientStability
+import SqrtDiffusion.Predictor.RhoJ.CoarseAuxiliary
+import SqrtDiffusion.Predictor.RhoJ.CoarsePotentialPoints
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartCoefficientRecurrence
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartCoefficientGeometry
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartContinuationRebase
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartSecantReal
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartSecant
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartChordDerivative
+import SqrtDiffusion.Predictor.RhoJ.CoarseHullReal
+import SqrtDiffusion.Predictor.RhoJ.CoarseHullBounds
+import SqrtDiffusion.Predictor.RhoJ.CoarseHullMoment
+import SqrtDiffusion.Predictor.RhoJ.CoarseHullDomain
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartHullIdentification
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartHull
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartComparison
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartVertexCertificates
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartFamily
+import SqrtDiffusion.Predictor.RhoJ.CoarseAuxiliaryCollision
+import SqrtDiffusion.Predictor.RhoJ.CoarseAuxiliarySegment
+import SqrtDiffusion.Predictor.RhoJ.CanonicalAuxiliaryPerturbation
+import SqrtDiffusion.Predictor.RhoJ.CanonicalAuxiliaryJacobian
+import SqrtDiffusion.Predictor.RhoJ.CoarseInjectivitySuppliers
+import SqrtDiffusion.Predictor.RhoJ.CoarseTrajectoryCausalDisplacement
+import SqrtDiffusion.Predictor.RhoJ.CoarseHullLikelihoodBound
+import SqrtDiffusion.Predictor.RhoJ.CoarseHullDensity
+import SqrtDiffusion.Predictor.RhoJ.CoarseTrajectoryInduction
+import SqrtDiffusion.Predictor.RhoJ.CoarseTrajectoryStep
+import SqrtDiffusion.Predictor.RhoJ.CoarseTrajectoryBase
+import SqrtDiffusion.Predictor.RhoJ.CoarseTrajectoryPrefix
+import SqrtDiffusion.Predictor.RhoJ.CoarseTrajectoryDisplacement
+import SqrtDiffusion.Predictor.RhoJ.CoarseTrajectoryRows
+import SqrtDiffusion.Predictor.RhoJ.CoarseTrajectoryCoefficients
+import SqrtDiffusion.Predictor.RhoJ.CoarseFrobeniusCovariance
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartChordMoments
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartChord
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartDensityIdentification
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartOffsetStartup
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartOffsetControl
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartOffsetData
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartResidualMoment
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartCommonCentre
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartCrossDisplacement
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartMomentInputs
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartNaturalParameter
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartCovariance
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartCovarianceCore
+import SqrtDiffusion.Predictor.RhoJ.CoarseTwoStartSecondMoment
+import SqrtDiffusion.Algorithm.Execution.CoarseAuxiliaryInjectivity
+import SqrtDiffusion.Predictor.RhoJ.Basic
+import SqrtDiffusion.Predictor.RhoJ.RhoGood
+
+set_option linter.unusedSectionVars false
+
+/-! Actual auxiliary segments are injective on the original retained good-history image.
+The argument derives a perturbation secant only under a collision; no all-pairs
+Lipschitz premise, convex retained domain, or intermediate good history is used. -/
+noncomputable section
+open MeasureTheory Set
+namespace SqrtDiffusion.RhoJ
+open SqrtDiffusion.Algorithm.Execution
+variable (cρ : ℝ)
+open Posterior Predictor Parameters
+variable {ι H : Type*} [Fintype ι] {J : ℕ}
+variable [RhoJOK J cρ]
+variable (prior : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure prior]
+
+variable (hJ : 2≤J) (s h Cstar eps L b d1 : ℝ)
+variable (z : Bool → EuclideanSpace ℝ ι)
+variable (m : ℕ)
+variable (hg : ∀ i, RhoGood cρ prior hJ s h Cstar eps L b d1 (z i) m)
+variable (p : CoarseTrajectoryScale J b d1 h L Cstar)
+variable (h3 : 3*h≤Real.log 2) (hC : 32≤Cstar) (heps : 0<eps) (hepsL : eps≤L)
+variable (hm : m≤J) (k0 : Fin J) (hk0 : k0.val≤m) (a : HullIndex J)
+variable (θ : ℝ) (hθ : θ∈Icc (0:ℝ) 1)
+variable (hcollision : coarseAuxiliarySegment cρ prior hJ s h Cstar (k0,a) θ (z false)=
+  coarseAuxiliarySegment cρ prior hJ s h Cstar (k0,a) θ (z true))
+include hg p h3 hC heps hepsL hm hk0 hθ hcollision
+
+
+
+/-- The actual collided auxiliary perturbations use their original coefficient scale exactly once. -/
+theorem coarseAuxiliary_collision_perturbation_half (hp : MemLp id 2 prior) :
+    ‖coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z true)-
+      coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z false)‖ ≤
+      (1/2:ℝ)*‖z true-z false‖ := by
+  have hcoef := coarseTwoStart_coefficient_stable cρ prior hJ s h Cstar eps L b d1 z m
+    hg p h3 hC heps hepsL hm k0 hk0 a θ hθ hcollision hp k0.val hk0 a.1.1 a.1.2
+  simp only [coarsePriorCoefficient] at hcoef
+  rw [coarsePicardCoefficient_eq_potential prior hJ s h (z true) k0,
+    coarsePicardCoefficient_eq_potential prior hJ s h (z false) k0] at hcoef
+  have hscale : ‖hullAuxSign a.2*(Cstar*h*(J:ℝ)^2*(rhoJ cρ J)^a.1.2.val)‖=
+      Cstar*h*(J:ℝ)^2*(rhoJ cρ J)^a.1.2.val := by
+    cases a.2 <;> simp [hullAuxSign,Real.norm_eq_abs,
+      abs_of_nonneg p.auxiliary_nonneg,abs_of_pos p.step_pos,abs_of_pos (rhoJ_pos cρ J)]
+  rw [coarseAuxPerturbation_eq_coefficient,coarseAuxPerturbation_eq_coefficient,
+    ←smul_sub,norm_smul,hscale]
+  calc
+    _ = (Cstar*h*(J:ℝ)^2)*((rhoJ cρ J)^a.1.2.val *
+        ‖coarseCoefficient hJ (coarsePotentialValues hJ prior s h (z true) k0) a.1.1 a.1.2-
+          coarseCoefficient hJ (coarsePotentialValues hJ prior s h (z false) k0) a.1.1 a.1.2‖) := by ring
+    _ ≤ (Cstar*h*(J:ℝ)^2)*(331776*L*‖z true-z false‖) :=
+      mul_le_mul_of_nonneg_left hcoef (by have := p.auxiliary_nonneg; have := p.step_pos; positivity)
+    _ = (331776*Cstar*h*(J:ℝ)^2*L)*‖z true-z false‖ := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right p.coefficient_auxiliary_margin (norm_nonneg _)
+
+/-- Two original good histories with a colliding auxiliary segment have the same start.
+This does not assert equality of their histories or seeds. -/
+theorem coarseAuxiliary_start_eq_of_collision (hp : MemLp id 2 prior) : z false=z true := by
+  have haux := coarseAuxiliary_collision_perturbation_half cρ prior hJ s h Cstar eps L b d1 z m
+    hg p h3 hC heps hepsL hm k0 hk0 a θ hθ hcollision hp
+  have he : eulerMap prior s (3*h) (z true)-eulerMap prior s (3*h) (z false)=
+      θ • coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z false)-
+      θ • coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z true) := by
+    unfold coarseAuxiliarySegment at hcollision
+    apply sub_eq_zero.mp
+    calc _ = (eulerMap prior s (3*h) (z true)+θ • coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z true))-
+        (eulerMap prior s (3*h) (z false)+θ • coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z false)) := by abel
+         _ = 0 := sub_eq_zero.mpr hcollision.symm
+  have hx := norm_sub_le_norm_eulerMap_sub prior hp s (3*h) (by linarith [p.step_pos])
+    (z true) (z false)
+  rw [he,←smul_sub,norm_smul,Real.norm_eq_abs,abs_of_nonneg hθ.1,norm_sub_rev] at hx
+  have hb : θ*‖coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z true)-
+      coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z false)‖ ≤
+      (1/2:ℝ)*‖z true-z false‖ :=
+    (mul_le_mul_of_nonneg_left haux hθ.1).trans
+      (by nlinarith [norm_nonneg (z true-z false),hθ.2])
+  have hx' : ‖z true-z false‖ ≤ θ*‖coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z true)-
+      coarseAuxPerturbation cρ prior hJ s h Cstar (k0,a) (z false)‖ := by
+    simpa only [norm_sub_rev] using hx
+  have hz : ‖z true-z false‖=0 := by linarith [norm_nonneg (z true-z false)]
+  exact (sub_eq_zero.mp (norm_eq_zero.mp hz)).symm
+
+omit hg hk0 hθ hcollision in
+/-- Every auxiliary segment is injective on the set of certified starting points. -/
+theorem coarseAuxiliarySegment_injOn_goodPrefix (hp : MemLp id 2 prior)
+    (k : Fin J) (hk : k.val≤m) (a0 : HullIndex J) (t : ℝ) (ht : t∈Icc (0:ℝ) 1) :
+    Set.InjOn (coarseAuxiliarySegment cρ prior hJ s h Cstar (k,a0) t)
+      {x | RhoGood cρ prior hJ s h Cstar eps L b d1 x m} := by
+  intro x hx y hy hxy
+  let w : Bool → EuclideanSpace ℝ ι := fun i => if i then y else x
+  have hg' : ∀ i, RhoGood cρ prior hJ s h Cstar eps L b d1 (w i) m := by
+    intro i; cases i
+    · exact hx
+    · exact hy
+  exact coarseAuxiliary_start_eq_of_collision cρ prior hJ s h Cstar eps L b d1 w m
+    hg' p h3 hC heps hepsL hm k hk a0 t ht hxy hp
+
+omit hg hk0 hθ hcollision in
+/-- Theta one is the auxiliary-point map, on the same certified set. -/
+theorem coarsePotentialPoint_injOn_goodPrefix (hp : MemLp id 2 prior)
+    (k : Fin J) (hk : k.val≤m) (a0 : HullIndex J) :
+    Set.InjOn (fun x => coarsePotentialPoint cρ hJ prior s h Cstar x (k,a0))
+      {x | RhoGood cρ prior hJ s h Cstar eps L b d1 x m} := by
+  have hi := coarseAuxiliarySegment_injOn_goodPrefix cρ prior hJ s h Cstar eps L b d1 m
+    p h3 hC heps hepsL hm hp k hk a0 1 (by norm_num)
+  intro x hx y hy he
+  apply hi hx hy
+  simpa only [coarseAuxiliarySegment_one] using he
+
+end SqrtDiffusion.RhoJ

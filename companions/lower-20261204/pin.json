@@ -1,0 +1,10 @@
+{
+  "paper": "Query lower bounds for diffusion model sampling with approximate scores",
+  "version": "2026-12-04",
+  "manuscript_url": "https://github.com/optimal-diffusions/papers/blob/d07dfc194dc97c8b612ce2862f5d20a66eeb96a0/lower.pdf",
+  "pdf_git_blob": "813b3752808eeb1008a57ae1848cbc8f3c1c33c6",
+  "pdf_sha256": "8555e963cf14671e1512b0f3be5801c58c4eb853ce488985a7d3e9c7cdc72b6f",
+  "lean": "4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "entry_point": "LowerCompanion"
+}

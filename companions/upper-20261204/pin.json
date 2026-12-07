@@ -1,0 +1,10 @@
+{
+  "paper": "Settling the query complexity of diffusion model sampling",
+  "version": "2026-12-04",
+  "manuscript_url": "https://github.com/optimal-diffusions/papers/blob/d07dfc194dc97c8b612ce2862f5d20a66eeb96a0/upper.pdf",
+  "pdf_git_blob": "648c2d6bd8a7541b719724846b77ff8c39dc1fe1",
+  "pdf_sha256": "4b342d39ab34ff2aeaecb87c73f7e30f6dc93c0a633d10add88291c0c2c7e7a6",
+  "lean": "4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "entry_point": "UpperCompanion"
+}

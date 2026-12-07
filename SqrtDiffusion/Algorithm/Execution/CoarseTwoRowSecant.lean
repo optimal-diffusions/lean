@@ -1,0 +1,112 @@
+import SqrtDiffusion.Algorithm.Execution.CoarseTwoRowChordControl
+import SqrtDiffusion.Posterior.ChannelSpatialDifferentiation
+import Mathlib.Analysis.Calculus.MeanValue
+
+/-! # Genuine spatial derivatives and secants between two actual old rows
+
+Every chord point is controlled by the combined previous-row family. No
+intermediate good-history or collision assumption is introduced.
+-/
+noncomputable section
+namespace SqrtDiffusion.Algorithm.Execution
+open MeasureTheory Set
+open Posterior Predictor Parameters
+open scoped BigOperators ENNReal RealInnerProductSpace
+variable {ι H : Type*} [Fintype ι] {J : ℕ}
+variable (prior : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure prior]
+variable (hJ : 2≤J) (s h Cstar eps L b d1 : ℝ)
+variable (z : H → EuclideanSpace ℝ ι) (g0 g1 : H → Fin J → EuclideanSpace ℝ ι)
+variable (gs : H → Fin J → HullIndex J → Fin J → EuclideanSpace ℝ ι)
+variable (w : H) (m : ℕ)
+variable (hg : CoarseTrajectoryGoodPrefix prior s h eps L (16*d1) (z w) m
+  (coarseEulerRecord hJ s h Cstar eps L (1/b) z g0 g1 gs prior w))
+variable (p : CoarseTrajectoryScale J b d1 h L Cstar)
+variable (h3 : 3*h≤Real.log 2) (hC : 32≤Cstar) (heps : 0<eps) (hepsL : eps≤L)
+variable (hm : m≤J) (rows : Bool → ℕ) (hrows : ∀ side,rows side≤m)
+variable (q : Fin J) (u : ℂ)
+variable (hu : u∈panelEllipse (directCoarseEndpoint J s h q.castSucc)
+  (directCoarseEndpoint J s h q.succ) (26/25))
+include hg p h3 hC heps hepsL hm hrows hu
+
+/-- Dominated differentiation is established at every real chord point, including endpoints. -/
+theorem coarseTwoRow_chord_hasDerivAt (lam : ℝ) (hlam : lam∈Icc (0:ℝ) 1) :
+    HasDerivAt (fun t : ℝ => channelComplexTiltMean prior s (z w)
+      (coarseTwoRowChordParameter prior hJ s h (z w) rows q t u))
+      ((Complex.exp (u-(s:ℂ)))^2 • complexMatrixAction
+        (complexCenteredSecondMoment (Channel.posterior prior s (z w))
+          (channelComplexTiltDensity prior s (z w)
+            (coarseTwoRowChordParameter prior hJ s h (z w) rows q lam u))
+          (fun y => Real.exp s • y))
+        (coarsePicardComplexPoint prior hJ s h (z w) (rows true) q u-
+          coarsePicardComplexPoint prior hJ s h (z w) (rows false) q u)) lam := by
+  have hraw := coarseTwoRow_chord_raw_normalization prior hJ s h Cstar eps L b d1 z g0 g1 gs w m
+    hg p h3 hC heps hepsL hm rows hrows q lam hlam u hu
+  have hcov := coarseTwoRow_chord_covariance prior hJ s h Cstar eps L b d1 z g0 g1 gs w m
+    hg p h3 hC heps hepsL hm rows hrows q lam hlam u hu
+  have hexp := coarseTwoRow_chord_weighted_exp_integrable prior hJ s h Cstar eps L b d1 z g0 g1 gs w m
+    hg p h3 hC heps hepsL hm rows hrows q lam hlam u hu
+  have hd := hasDerivAt_channelComplexTiltMean_spatialAffine_physical prior s (z w)
+    (z w-Channel.posteriorMean prior s (z w))
+    (coarseTwoRowChordParameter prior hJ s h (z w) rows q lam u)
+    (coarsePicardComplexPoint prior hJ s h (z w) (rows true) q u-
+      coarsePicardComplexPoint prior hJ s h (z w) (rows false) q u)
+    (by norm_num : (0:ℝ)<1/160) hraw.2 hcov hexp
+  have hr := hasDerivAt_complex_local_real_path hd lam
+  apply hr.congr_of_eventuallyEq
+  exact Filter.Eventually.of_forall fun t => by
+    dsimp only
+    rw [coarseTwoRowChordParameter_affine prior hJ s h (z w) rows q lam t u]
+
+/-- The actual centered fields differ by the actual channel-mean endpoint secant. -/
+theorem coarseTwoRow_field_secant :
+    ‖coarseHullField prior J s h Cstar (z w)
+        (coarsePriorCoefficient prior hJ s h (z w) (rows true)) q u-
+      coarseHullField prior J s h Cstar (z w)
+        (coarsePriorCoefficient prior hJ s h (z w) (rows false)) q u‖≤
+      7584*L*‖coarsePicardComplexPoint prior hJ s h (z w) (rows true) q u-
+        coarsePicardComplexPoint prior hJ s h (z w) (rows false) q u‖ := by
+  let A := coarsePicardComplexPoint prior hJ s h (z w) (rows true) q u-
+    coarsePicardComplexPoint prior hJ s h (z w) (rows false) q u
+  let f' := fun lam : ℝ => (Complex.exp (u-(s:ℂ)))^2 • complexMatrixAction
+    (complexCenteredSecondMoment (Channel.posterior prior s (z w))
+      (channelComplexTiltDensity prior s (z w)
+        (coarseTwoRowChordParameter prior hJ s h (z w) rows q lam u))
+      (fun y => Real.exp s • y)) A
+  have hf (lam : ℝ) (hlam : lam∈Icc (0:ℝ) 1) :=
+    (coarseTwoRow_chord_hasDerivAt prior hJ s h Cstar eps L b d1 z g0 g1 gs w m
+      hg p h3 hC heps hepsL hm rows hrows q u hu lam hlam).hasDerivWithinAt (s := Icc (0:ℝ) 1)
+  have hb (lam : ℝ) (hlam : lam∈Icc (0:ℝ) 1) : ‖f' lam‖≤7584*L*‖A‖ := by
+    have hc := coarseTwoRow_chord_covariance prior hJ s h Cstar eps L b d1 z g0 g1 gs w m
+      hg p h3 hC heps hepsL hm rows hrows q lam hlam u hu
+    have ha := (norm_complexMatrixAction_le _ A).trans
+      (mul_le_mul_of_nonneg_right hc.covariance (norm_nonneg A))
+    have hscale := coarseHull_scale_le_two J s h q p.step_pos h3 hu
+    dsimp only [f']
+    rw [norm_smul,norm_pow]
+    calc _ ≤ ‖Complex.exp (u-(s:ℂ))‖^2*(1896*L*‖A‖) :=
+            mul_le_mul_of_nonneg_left ha (sq_nonneg _)
+         _ ≤ 4*(1896*L*‖A‖) := mul_le_mul_of_nonneg_right
+            (by nlinarith [norm_nonneg (Complex.exp (u-(s:ℂ)))])
+            (by have := p.tolerance_pos; positivity)
+         _ = _ := by ring
+  have hh := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hf hb
+    (convex_Icc (0:ℝ) 1) (show (0:ℝ)∈Icc (0:ℝ) 1 by norm_num)
+    (show (1:ℝ)∈Icc (0:ℝ) 1 by norm_num)
+  simp only [sub_zero,norm_one,mul_one] at hh
+  have hweight := hullTotalWeight_ne_zero_of_mem_panelEllipse s p.step_pos h3
+    (by norm_num : (1:ℝ)≤26/25) (by norm_num : (26/25:ℝ)≤21/20) q hu
+  have he : channelComplexTiltMean prior s (z w)
+      (coarseTwoRowChordParameter prior hJ s h (z w) rows q 1 u)-
+      channelComplexTiltMean prior s (z w)
+      (coarseTwoRowChordParameter prior hJ s h (z w) rows q 0 u)=
+      coarseHullField prior J s h Cstar (z w) (coarsePriorCoefficient prior hJ s h (z w) (rows true)) q u-
+        coarseHullField prior J s h Cstar (z w) (coarsePriorCoefficient prior hJ s h (z w) (rows false)) q u := by
+    rw [coarseTwoRowChordParameter_one,coarseTwoRowChordParameter_zero]
+    simp only [coarseHullField,channelComplexTiltMean]
+    rw [coarseHullCenteredMean_eq_channel prior J s h Cstar (z w) _ q (by omega) p.step_pos (by linarith) u hweight,
+      coarseHullCenteredMean_eq_channel prior J s h Cstar (z w) _ q (by omega) p.step_pos (by linarith) u hweight]
+    module
+  rw [he] at hh
+  exact hh
+
+end SqrtDiffusion.Algorithm.Execution

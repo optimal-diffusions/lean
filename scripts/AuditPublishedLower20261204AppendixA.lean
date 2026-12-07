@@ -1,0 +1,12 @@
+import DiffusionLower.Published20261204.AppendixA
+
+#print axioms DiffusionLower.Published20261204.appendix_A1_exact_spatial
+#print axioms DiffusionLower.Published20261204.appendix_A1_sparse_spatial
+#print axioms DiffusionLower.Published20261204.appendix_A1_dense_spatial
+#print axioms DiffusionLower.Published20261204.appendix_A2_reference_spatial
+#print axioms DiffusionLower.Published20261204.appendix_A2_reference_risk
+#print axioms DiffusionLower.Published20261204.appendix_A2_common_risk
+#print axioms DiffusionLower.Published20261204.appendix_A2_common_spatial
+#print axioms DiffusionLower.Published20261204.published_proposition_A_3
+#print axioms DiffusionLower.Published20261204.published_proposition_A_3_polynomial
+#print axioms DiffusionLower.Published20261204.published_proposition_A_3_intrinsic

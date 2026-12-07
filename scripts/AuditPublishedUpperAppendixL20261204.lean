@@ -1,0 +1,7 @@
+import SqrtDiffusion.Published20261204.AppendixLLiteralUniform
+#print axioms SqrtDiffusion.Published20261204.published_theorem_1_1
+#print axioms SqrtDiffusion.Published20261204.published_theorem_L1_literal_uniform
+#print axioms SqrtDiffusion.Published20261204.exists_published_theorem_L2_literal
+#print axioms SqrtDiffusion.klDiv_rareMixture_le
+#print axioms SqrtDiffusion.Algorithm.Digestion.ProgramConfig.nativeProgramRight_count_measurable
+#print axioms SqrtDiffusion.NovemberGridPadding.SinglePath.CappedFORS.trueUncutCountedSampler_raw_mean_integrable

@@ -1,0 +1,242 @@
+{
+  "upstream": "https://github.com/mrdouglasny/markov-semigroups",
+  "revision": "acf649108ea2222f4a8544a2782f448cb502492a",
+  "license": "Apache-2.0",
+  "original_lean": "v4.30.0",
+  "original_mathlib": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "local_lean": "v4.34.1",
+  "local_mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "removed_declarations": [
+    "stroock_varopoulos",
+    "gross_lsi_implies_hypercontractive",
+    "gross_hypercontractive_implies_lsi",
+    "DirichletMarkovSemigroup.hypercontractive_of_logSobolev",
+    "DirichletMarkovSemigroup.logSobolev_of_hypercontractive",
+    "DirichletMarkovSemigroup.gross_equivalence"
+  ],
+  "public_helper_signature_changes": {
+    "Abstract/GrossODE.lean:integral_abs_eq_eLpNorm_one_toReal": "Added AEStronglyMeasurable f; caller discharges existing measurable premise. Current eLpNorm requires f measurability; integrability of |f| alone is insufficient."
+  },
+  "files": [
+    {
+      "source_path": "MarkovSemigroups/Abstract/DirichletForm.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Abstract/DirichletForm.lean",
+      "source_sha256": "c085dfbdc6ff56aba00907f699f1d997c797909a4660eb0abef13cbf1fc9cc46",
+      "local_sha256": "688874dd033a265115f22aece49a9812bd28f37b702d2326523dc8526a85a96a",
+      "changed_lines": 13,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Abstract/DirichletForm.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Abstract/GrossODE.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Abstract/GrossODE.lean",
+      "source_sha256": "0dea71288d60d0fb5147aed89a37c03b4dcc6a90f22c15d5e2d027de2f8521f6",
+      "local_sha256": "253065e5302febbfe87f94ef26d95b4fce8b26f9ec199c06285ea1bd6fe37ac6",
+      "changed_lines": 92,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Abstract/GrossODE.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Abstract/Hypercontractivity.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Abstract/Hypercontractivity.lean",
+      "source_sha256": "8b701c87b800e96f83b5b731861634b1b38730335824584fc0381f3d938397c0",
+      "local_sha256": "894b8f56f57bb4e1d0153354c7766bea70a3ec1f3e5693045856fd47ad982352",
+      "changed_lines": 120,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Abstract/Hypercontractivity.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Diffusion/CarreDuChamp.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Diffusion/CarreDuChamp.lean",
+      "source_sha256": "734a2684be88a7d2c7d5ec5d2dc31d1f9f0f925f2ade1f42cdb117de7769bf54",
+      "local_sha256": "184bd0c443d25c7b4bf764f59592353040638ca7dc86fb8d8e4b72ee8039d195",
+      "changed_lines": 2,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Diffusion/CarreDuChamp.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Diffusion/StroockVaropoulos.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Diffusion/StroockVaropoulos.lean",
+      "source_sha256": "b75e7ebe154e68070af78284e75975ba8b27593b6fc1bab6144762ce893b7142",
+      "local_sha256": "43ff8b7d924664d3ff16f0e7381990776a4422129545bebd6e845143de9f0859",
+      "changed_lines": 4,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Diffusion/StroockVaropoulos.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/General/OUEntropyDecomposition.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/General/OUEntropyDecomposition.lean",
+      "source_sha256": "ee320cc431211d415d260b48fb751621cad91c21c507231e1b6049dd42c4d732",
+      "local_sha256": "a5323fb802da22d485f2a681798d18403ce95586eada1fbeb7a46ade8fb3de78",
+      "changed_lines": 26,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/General/OUEntropyDecomposition.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/Euclidean.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/Euclidean.lean",
+      "source_sha256": "44d0b521e44aab4461939362ec4555efc314cff022b48566c38d40645ae8ab2a",
+      "local_sha256": "db4725f31066f031abc65a69ec41f8614824b2ff717a8dc2edcece275f4ba65c",
+      "changed_lines": 64,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/Euclidean.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanEntropyDecay.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanEntropyDecay.lean",
+      "source_sha256": "66a0a38713515f1d1f65eaf54d5464e88048c908fe9cbe249bfa633a4055f9d7",
+      "local_sha256": "8477bbe61c0d6634b9bba46090aa81c3fe261f0cc22e8a59214bc5b43b206b2c",
+      "changed_lines": 17,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanEntropyDecay.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanFin.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanFin.lean",
+      "source_sha256": "6d59b3c5a02c2e6e74ffb6431edf55b397d75548bd4e9b8c0b31fc61272d6753",
+      "local_sha256": "950bf6e8082f24e420abd40f9a2d016f3209e57d6056834979609d7742260f8d",
+      "changed_lines": 184,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanFin.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanFinBE.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanFinBE.lean",
+      "source_sha256": "2e011c66e19cf4b702fcfec41905fe8d89f878f6bf47cfffc13fca694d436527",
+      "local_sha256": "db105f50134e7868ae4484145cc8718f2219d73e45a4eb11513521c9121c494a",
+      "changed_lines": 25,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanFinBE.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanFinLp.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanFinLp.lean",
+      "source_sha256": "2b538000b04edd9e2c8df0b719da8b321e7a2c07347828853e7f3445b4687fa6",
+      "local_sha256": "af846a248428b213f79cd04399819b8cd26c24719908ffcf9efd846766fb56bb",
+      "changed_lines": 20,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanFinLp.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanGenerator.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanGenerator.lean",
+      "source_sha256": "ceec1aecefd4ae5132685a0f7d0f48e07dd0dafe7db6e020d6e315884e5b1998",
+      "local_sha256": "68bb6eb68097148a86f3235ae5f56822f7bc9dff313ec49f9daf4376a08067aa",
+      "changed_lines": 2,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanGenerator.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanGeneratorLimit.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanGeneratorLimit.lean",
+      "source_sha256": "1eabd86deead32276050c0c1610713246ac0cbe8d85cfe12939442bf33dbb12b",
+      "local_sha256": "daae5ae37edda9c57b5315b309ec53d940b936b48ffdad91c42d471e0be82b01",
+      "changed_lines": 67,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanGeneratorLimit.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanGeneratorLp.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanGeneratorLp.lean",
+      "source_sha256": "67d90091804d0172103964c202bda3eff13c03919dade185be4c2f79f4cf2789",
+      "local_sha256": "fdf80f781f1ca7cdc0706f7ef49fb6dc0214babd676212a70210b58f6dcf0f8c",
+      "changed_lines": 22,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanGeneratorLp.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanHermite.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanHermite.lean",
+      "source_sha256": "1116a32b9c732971114f6ab91f1104fdeeae8d91c94ea21c5a0dc5fb42c82060",
+      "local_sha256": "3f00cfd8b3ae98037a860481c3a8817d5232f09d38fc1e637835c5c128b9a140",
+      "changed_lines": 10,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanHermite.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanHypercontractive.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanHypercontractive.lean",
+      "source_sha256": "a7092a7196652ffd2a1e65d1923fadaf0a3758844481579f6f515cf1a4614189",
+      "local_sha256": "f893cc2b5bacfae53e0282dd0ed0275e4750cbe0f16816d754c016068951c4fd",
+      "changed_lines": 29,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanHypercontractive.lean"
+    },
+    {
+      "source_path": "MarkovSemigroups/Instances/WorkInProgress/EuclideanStein.lean",
+      "local_path": "SqrtDiffusion/External/MarkovSemigroups/Instances/WorkInProgress/EuclideanStein.lean",
+      "source_sha256": "352ee23719410aecc2620d2bb92e1df22026cf1f57fdeee0f5d3a6e934a10b26",
+      "local_sha256": "c2e3d2d22936744e2c4e3d98a7b7784ab0e78683ac509c3642debb130242611d",
+      "changed_lines": 19,
+      "source_url": "https://github.com/mrdouglasny/markov-semigroups/blob/acf649108ea2222f4a8544a2782f448cb502492a/MarkovSemigroups/Instances/WorkInProgress/EuclideanStein.lean"
+    }
+  ],
+  "elaboration_compatibility_option": {
+    "option": "backward.isDefEq.respectTransparency false",
+    "modules": [
+      "Instances/WorkInProgress/EuclideanFin.lean",
+      "Instances/WorkInProgress/EuclideanFinLp.lean",
+      "Instances/WorkInProgress/EuclideanGeneratorLimit.lean",
+      "Instances/WorkInProgress/EuclideanHypercontractive.lean"
+    ],
+    "scope": "module-local elaboration only; kernel checks, theorem types, and warning/linters unchanged"
+  },
+  "additional_private_helpers": [
+    "GaussianFin.secondPartial_eq (private, EuclideanFin.lean; definitional equality)"
+  ],
+  "direct_mathlib_imports": [
+    "Mathlib.Algebra.Order.Module.Field",
+    "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+    "Mathlib.Analysis.Calculus.ContDiff.Polynomial",
+    "Mathlib.Analysis.Calculus.Deriv.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Pi",
+    "Mathlib.Analysis.Calculus.FDeriv.Extend",
+    "Mathlib.Analysis.Calculus.FDeriv.Mul",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+    "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.Analysis.Calculus.Rademacher",
+    "Mathlib.Analysis.Convex.Integral",
+    "Mathlib.Analysis.Convex.Mul",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.ProdL2",
+    "Mathlib.Analysis.Normed.Lp.SmoothApprox",
+    "Mathlib.Analysis.Normed.Operator.Prod",
+    "Mathlib.Analysis.ODE.Gronwall",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.Data.EReal.Inv",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Function.LpOrder",
+    "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving",
+    "Mathlib.MeasureTheory.Function.LpSpace.Indicator",
+    "Mathlib.MeasureTheory.Function.UnifTight",
+    "Mathlib.MeasureTheory.Function.UniformIntegrable",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.MeasureTheory.Integral.Pi",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+    "Mathlib.MeasureTheory.Measure.Prod",
+    "Mathlib.Probability.Distributions.Gaussian.Multivariate",
+    "Mathlib.Probability.Distributions.Gaussian.Real",
+    "Mathlib.Probability.HasLaw",
+    "Mathlib.Probability.Independence.Basic",
+    "Mathlib.Probability.Moments.Variance",
+    "Mathlib.RingTheory.Polynomial.Hermite.Gaussian",
+    "Mathlib.Tactic.Measurability",
+    "Mathlib.Topology.Algebra.InfiniteSum.Order",
+    "Mathlib.Topology.MetricSpace.Bounded"
+  ],
+  "license_header_additions": [
+    "Instances/WorkInProgress/EuclideanFinBE.lean: source lacked per-file header; added explicit upstream authorship and Apache-2.0 attribution"
+  ],
+  "build_audit": {
+    "target": "SqrtDiffusion.External.MarkovSemigroups.Instances.WorkInProgress.EuclideanHypercontractive",
+    "jobs": 3276,
+    "warnings": 0,
+    "imported_project_declarations_checked": 833,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "concrete_theorem": "GaussianFin.stdGaussianFin_isHypercontractive",
+    "concrete_theorem_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
