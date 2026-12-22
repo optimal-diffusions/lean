@@ -1,6 +1,6 @@
 name = "SqrtDiffusion"
 version = "0.1.0"
-defaultTargets = ["UpperCompanion", "LowerCompanion"]
+defaultTargets = ["SqrtDiffusion", "DiffusionLower"]
 
 [[require]]
 name = "mathlib"
@@ -11,10 +11,4 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 name = "SqrtDiffusion"
 
 [[lean_lib]]
-name = "UpperCompanion"
-
-[[lean_lib]]
 name = "DiffusionLower"
-
-[[lean_lib]]
-name = "LowerCompanion"

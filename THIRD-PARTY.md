@@ -1,0 +1,8 @@
+# Third-party code and notices
+
+- The source subset under [MarkovSemigroups](SqrtDiffusion/External/MarkovSemigroups/) is adapted from [Michael R. Douglas's project](https://github.com/mrdouglasny/markov-semigroups/tree/acf649108ea2222f4a8544a2782f448cb502492a). See the [upstream notice](SqrtDiffusion/External/MarkovSemigroups/UPSTREAM.md), [file manifest](SqrtDiffusion/External/MarkovSemigroups/PORT_MANIFEST.json) and [license](SqrtDiffusion/External/MarkovSemigroups/LICENSE).
+- Portions of the [KLS](DiffusionLower/External/KLS/NOTICE.md), [Efron–Stein](DiffusionLower/Dense/External/EfronStein/NOTICE.md), Gaussian integration and [GammaBeta](SqrtDiffusion/Simulation/GammaBeta.lean) code adapt [OpenAI Math](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a). The source headers carry provenance. See the [Channel](SqrtDiffusion/Channel/Upstream/LICENSE.openai-math) and [Simulation](SqrtDiffusion/Simulation/Upstream/LICENSE.openai-math) license notices.
+- [SharedEndpointTransport](SqrtDiffusion/Simulation/SharedEndpointTransport.lean) adapts a finite-product rectangle argument by Floris van Doorn in the [pinned Mathlib source](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/Constructions/Pi.lean). See the [Mathlib license](companions/upper-20261204/LICENSE.mathlib).
+- The earlier lower-bound companion also carried [Samplinglib license and notices](companions/lower-20261204/third-party/Samplinglib/), retained here for attribution. Compiled copies of Lake dependencies are not distributed.
+
+The repository's [license scope](LICENSE-SCOPE.md) does not change the terms of the manuscripts or of third-party material.

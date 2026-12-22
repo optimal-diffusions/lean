@@ -1,3 +1,11 @@
-# Local Lake packages, builds, and editor state
-/.lake/
-/.direnv/
+.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.ir.sig
+__pycache__/
+.DS_Store
+.env
+.env.*

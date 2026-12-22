@@ -30,13 +30,16 @@ private def literalL2Constant : ℝ := max literalL2KLConst literalL2CostCoeff
 /-- The quantitative guarantee of the published uncapped auxiliary, with
 one true raw-query sampler chosen before the prior or learned score.
 The measurable budget controls the same raw count on that sampler's tape. -/
-theorem exists_published_theorem_L2_literal :
+theorem exists_published_theorem_L2_literal_concrete :
     ∃ K : ℝ, 0 < K ∧
       ∀ (d : ℕ), 1 ≤ d →
       ∀ (s η δ ε ell : ℝ), 1 ≤ s → s ≤ d → 0 < η → η ≤ 1 →
         0 < δ → δ ≤ 1 → 0 < ε → ε ≤ 1 → 1 ≤ ell →
         Real.log (2*(d:ℝ)/(η*δ*ε)) ≤ ell →
-      ∃ A : CountedSampler d, ∃ budget : A.Tape → ℝ≥0∞,
+      ∃ A : CountedSampler d,
+        (∃ m : ℕ, ∃ uInit : ℝ, ∃ clock : ℕ → ℝ × ℝ,
+          A = trueUncutCountedSampler d m uInit clock) ∧
+        ∃ budget : A.Tape → ℝ≥0∞,
         @Measurable A.Tape ℝ≥0∞ A.tapeMeasurable _ budget ∧
         ((let : MeasurableSpace A.Tape := A.tapeMeasurable
           ∫⁻ w, budget w ∂A.tapeLaw) ≤ ENNReal.ofReal (K*(s*ell^2+ell^3))) ∧
@@ -104,7 +107,7 @@ theorem exists_published_theorem_L2_literal :
     _ ≤ (P*F)*U := mul_le_mul_of_nonneg_right hmCount' hU
     _ = (P*U)*F := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right hKmean hF
-  refine ⟨A,budget,?_,?_,hRawCount,?_,?_⟩
+  refine ⟨A,⟨m,c 0,(fun j => (c j,c (j+1))),rfl⟩,budget,?_,?_,hRawCount,?_,?_⟩
   · change Measurable (fun w : TrueUncutTape d m => (trueUncutTapeBudget w:ℝ≥0∞))
     have h := trueUncutTapeBudget_measurable (d := d) (k := m)
     fun_prop
@@ -186,5 +189,39 @@ theorem exists_published_theorem_L2_literal :
       dsimp only [t]
       rw [one_div,Real.log_inv,neg_neg,Real.exp_log hα]
     exact H.trans_eq (by rw [htα])
+
+/-- Compatibility interface, forgetting only the concrete tape identity. -/
+theorem exists_published_theorem_L2_literal :
+    ∃ K : ℝ, 0 < K ∧
+      ∀ (d : ℕ), 1 ≤ d →
+      ∀ (s η δ ε ell : ℝ), 1 ≤ s → s ≤ d → 0 < η → η ≤ 1 →
+        0 < δ → δ ≤ 1 → 0 < ε → ε ≤ 1 → 1 ≤ ell →
+        Real.log (2*(d:ℝ)/(η*δ*ε)) ≤ ell →
+      ∃ A : CountedSampler d, ∃ budget : A.Tape → ℝ≥0∞,
+        @Measurable A.Tape ℝ≥0∞ A.tapeMeasurable _ budget ∧
+        ((let : MeasurableSpace A.Tape := A.tapeMeasurable
+          ∫⁻ w, budget w ∂A.tapeLaw) ≤ ENNReal.ofReal (K*(s*ell^2+ell^3))) ∧
+        (∀ (score : ℝ → V[d] → V[d]) (w : A.Tape),
+          ((ScoreProgram.run score (A.program w)).2.length:ℝ≥0∞) ≤ budget w) ∧
+        (∀ w y tr, Replies (A.program w) y tr → ∀ e ∈ tr, δ ≤ e.1.variance) ∧
+        ∀ (π : Measure (V[d])) [IsProbabilityMeasure π],
+          (∫⁻ x, ENNReal.ofReal (‖x‖^2) ∂π) ≤ ENNReal.ofReal (d:ℝ) →
+          intrinsic π δ ≤ s →
+          ∀ (score : ℝ → V[d] → V[d]), Measurable (Function.uncurry score) →
+          ∀ εsc : ℝ, HeatScoreRisk π δ score εsc →
+          klDiv (gaussianVarianceTarget π δ) (A.outputLaw score) ≤
+            ENNReal.ofReal (K*(ε^2+appendixLHeatWidth d δ ε*εsc^2)) ∧
+          (let : MeasurableSpace A.Tape := A.tapeMeasurable
+           let N := fun w : A.Tape => (ScoreProgram.run score (A.program w)).2.length
+           Measurable N ∧ Integrable (fun w => (N w:ℝ)) A.tapeLaw ∧
+             (∫ w, (N w:ℝ) ∂A.tapeLaw) ≤ K*(s*ell^2+ell^3)) ∧
+          ∀ α : ℝ, 0 < α → α ≤ 1 →
+            A.tapeLaw {w | K*(s*ell^2+ell^3+Real.log (1/α)) <
+              ((ScoreProgram.run score (A.program w)).2.length:ℝ)} ≤ ENNReal.ofReal α := by
+  obtain ⟨K,hK,h⟩ := exists_published_theorem_L2_literal_concrete
+  refine ⟨K,hK,?_⟩
+  intro d hd s η δ ε ell hs hsd hη hη1 hδ hδ1 hε hε1 hL hLog
+  obtain ⟨A,_,hA⟩ := h d hd s η δ ε ell hs hsd hη hη1 hδ hδ1 hε hε1 hL hLog
+  exact ⟨A,hA⟩
 
 end SqrtDiffusion.Published20261204
